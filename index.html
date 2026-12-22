@@ -337,9 +337,9 @@ async function main(){
 }
 main();
 
-/* ---------- mild background music (first 25s loop) ---------- */
+/* ---------- mild background music (first 15s loop) ---------- */
 (()=>{
-  const bgm=$('bgm'),btn=$('snd'),TARGET_VOL=.25,CLIP_END=25,FADE_IN=2.4,FADE_OUT=1.8,STOP_FADE=.6;
+  const bgm=$('bgm'),btn=$('snd'),TARGET_VOL=.25,CLIP_END=15,FADE_IN=2.4,FADE_OUT=1.8,STOP_FADE=.6;
   let userMuted=false,started=false,starting=false,gain=0,gainGoal=0,gainRate=1/FADE_IN,rafId=0,lastT=0;
   const setUI=on=>btn.setAttribute('aria-pressed',String(on));
   const stopLoop=()=>{if(rafId){cancelAnimationFrame(rafId);rafId=0}};
