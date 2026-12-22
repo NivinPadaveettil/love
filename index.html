@@ -23,10 +23,18 @@ canvas:active{cursor:grabbing}
 #bar button:hover{background:rgba(96,22,66,.85);box-shadow:0 0 36px rgba(255,90,150,.45)}
 #bar button:focus-visible{outline:2px solid #ffc4d9;outline-offset:3px}
 #bar button[hidden]{display:none}
+#snd{position:fixed;top:calc(env(safe-area-inset-top) + 18px);right:calc(env(safe-area-inset-right) + 18px);width:44px;height:44px;display:grid;place-items:center;padding:0;color:#ffe3ed;background:rgba(48,12,38,.55);border:1px solid rgba(255,169,200,.35);border-radius:50%;cursor:pointer;box-shadow:0 0 20px rgba(255,90,150,.18);transition:background .25s,box-shadow .25s,opacity .25s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:.85}
+#snd:hover{background:rgba(96,22,66,.8);box-shadow:0 0 28px rgba(255,90,150,.4);opacity:1}
+#snd:focus-visible{outline:2px solid #ffc4d9;outline-offset:3px}
+#snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#snd[aria-pressed="false"] .waves{display:none}
+#snd[aria-pressed="true"] .mute{display:none}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Une rose faite de « je t'aime » en 143 langues"></canvas>
+<audio id="bgm" src="music.mp3" loop preload="auto" playsinline></audio>
+<button id="snd" type="button" aria-label="Toggle background music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="waves" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg></button>
 <div id="bar"><button id="boom" hidden>Explode the rose</button><button id="reset" hidden>Reform the rose</button></div>
 <script>
 const LOVE=`Je t'aime|I love you|Te quiero|Ti amo|Eu te amo|Ich liebe dich|Ik hou van jou|Ek het jou lief|Jeg elsker dig|Jeg elsker deg|Eg elskar deg|Jag älskar dig|Ég elska þig|Eg elski teg|Minä rakastan sinua|Ma armastan sind|Es tevi mīlu|Aš tave myliu|Kocham cię|Miluji tě|Ľúbim ťa|Ljubim te|Volim te|Волим те|Те сакам|Обичам те|Я тебя люблю|Я тебе кохаю|Я цябе кахаю|Te iubesc|Szeretlek|Të dua|Σ' αγαπώ|Seni seviyorum|Səni sevirəm|Мен сені сүйемін|Мен сени сүйөм|Men seni sevaman|Men seni söýýärin|Мин сине яратам|Мин һине яратам|مەن سېنى سۆيىمەن|Би чамд хайртай|Ես սիրում եմ քեզ|მიყვარხარ|אני אוהב אותך|أحبك|دوستت دارم|زه له تا سره مینه لرم|Ez ji te hez dikim|خۆشم دەوێیت|مجھے تم سے محبت ہے|मुझे तुमसे प्यार है|আমি তোমাকে ভালোবাসি|মই তোমাক ভাল পাওঁ|હું તને પ્રેમ કરું છું|ਮੈਨੂੰ ਤੇਰੇ ਨਾਲ ਪਿਆਰ ਹੈ|माझं तुझ्यावर प्रेम आहे|म तिमीलाई माया गर्छु|ମୁଁ ତୁମକୁ ଭଲ ପାଏ|நான் உன்னை காதலிக்கிறேன்|నేను నిన్ను ప్రేమిస్తున్నాను|ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ|ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു|මම ඔයාට ආදරෙයි|ฉันรักเธอ|ຂ້ອຍຮັກເຈົ້າ|ខ្ញុំស្រលាញ់អ្នក|ချစ်တယ်|Anh yêu em|Aku cinta kamu|Saya cintakan awak|Aku tresna kowe|Abdi bogoh ka anjeun|Mahal kita|Gihigugma ko ikaw|Ay-ayaten ka|Palangga ta ka|Kaluguran daka|我爱你|我鍾意你|愛してる|사랑해|Kuv hlub koj|Nakupenda|Ngiyakuthanda|Ndiyakuthanda|Ngiyakutsandza|Kea u rata|Ke a go rata|Ndza ku rhandza|Ndinokuda|Ndimakukonda|Ndagukunda|Nkwagala|Nalingi yo|Ina sonki|Mo nífẹ̀ẹ́ rẹ|A hụrụ m gị n'anya|Me dɔ wo|Melɔ̃ wò|Dama la bëgg|N b'i fɛ|Waan ku jeclahay|Sin jaalladha|እወድሻለሁ|Tiako ianao|Mwen renmen ou|Mi aim aou|Mo kontan twa|T'estimo|Quérote|Quiérote|Maite zaitut|T'aimi|Da garout a ran|Ti tengu caru|Te voglio bene|Rwy'n dy garu di|Mo ghrá thú|Tha gaol agam ort|Ech hunn dech gär|Ik hâld fan dy|איך האָב דיך ליב|Te amo|Mi amas vin|Inħobbok|E aroha ana au ki a koe|Aloha wau iā ʻoe|Ou te alofa iā te oe|ʻOku ou ʻofa ʻiate koe|Ua here vau ia oe|Au domoni iko|Kuyayki|Rohayhu|Nimitztlazohtla|In yaakumech|Munsmawa|ᓇᒡᓕᒋᕙᒋᑦ|Ayóó ánííníshní|ᎬᎨᏳᎢ|Ḥemmleɣ-kem|Asavakkit`.split('|');
@@ -328,6 +336,52 @@ async function main(){
   resize();requestAnimationFrame(frame);
 }
 main();
+
+/* ---------- mild background music ---------- */
+(()=>{
+  const bgm=$('bgm'),btn=$('snd'),TARGET_VOL=.25,FADE_MS=2400;
+  let fadeId=0,userMuted=false,started=false,starting=false;
+  const setUI=on=>btn.setAttribute('aria-pressed',String(on));
+  const fadeTo=(to,ms,done)=>{
+    cancelAnimationFrame(fadeId);
+    const from=bgm.volume,t0=performance.now();
+    const step=now=>{
+      const k=clamp((now-t0)/ms);
+      bgm.volume=mix(from,to,k);
+      if(k<1)fadeId=requestAnimationFrame(step);else if(done)done();
+    };
+    fadeId=requestAnimationFrame(step);
+  };
+  const playSoft=()=>{
+    if(starting)return;
+    starting=true;
+    bgm.volume=0;
+    const p=bgm.play();
+    if(p&&p.then){
+      p.then(()=>{starting=false;started=true;setUI(true);fadeTo(TARGET_VOL,FADE_MS)}).catch(()=>{starting=false;setUI(false)});
+    }else{
+      starting=false;started=true;setUI(true);fadeTo(TARGET_VOL,FADE_MS);
+    }
+  };
+  const unlock=()=>{
+    if(userMuted||started||starting)return;
+    playSoft();
+  };
+  playSoft();
+  for(const ev of['pointerdown','keydown','touchstart'])addEventListener(ev,e=>{
+    if(e.target===btn||btn.contains(e.target))return;
+    unlock();
+  },{passive:true});
+  btn.addEventListener('click',()=>{
+    if(!bgm.paused){
+      userMuted=true;setUI(false);
+      fadeTo(0,600,()=>bgm.pause());
+    }else{
+      userMuted=false;
+      playSoft();
+    }
+  });
+})();
 </script>
 </body>
 </html>
