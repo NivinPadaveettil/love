@@ -337,48 +337,49 @@ async function main(){
 }
 main();
 
-/* ---------- mild background music ---------- */
+/* ---------- mild background music (first 25s loop) ---------- */
 (()=>{
-  const bgm=$('bgm'),btn=$('snd'),TARGET_VOL=.25,FADE_MS=2400;
-  let fadeId=0,userMuted=false,started=false,starting=false;
+  const bgm=$('bgm'),btn=$('snd'),TARGET_VOL=.25,CLIP_END=25,FADE_IN=2.4,FADE_OUT=1.8,STOP_FADE=.6;
+  let userMuted=false,started=false,starting=false,gain=0,gainGoal=0,gainRate=1/FADE_IN,rafId=0,lastT=0;
   const setUI=on=>btn.setAttribute('aria-pressed',String(on));
-  const fadeTo=(to,ms,done)=>{
-    cancelAnimationFrame(fadeId);
-    const from=bgm.volume,t0=performance.now();
-    const step=now=>{
-      const k=clamp((now-t0)/ms);
-      bgm.volume=mix(from,to,k);
-      if(k<1)fadeId=requestAnimationFrame(step);else if(done)done();
-    };
-    fadeId=requestAnimationFrame(step);
+  const stopLoop=()=>{if(rafId){cancelAnimationFrame(rafId);rafId=0}};
+  const applyVol=()=>{
+    const t=bgm.currentTime;
+    const envIn=smooth(0,1,t),envOut=1-smooth(CLIP_END-FADE_OUT,CLIP_END,t);
+    bgm.volume=clamp(TARGET_VOL*gain*Math.min(envIn,envOut),0,1);
   };
-  const playSoft=()=>{
+  const tick=now=>{
+    const dt=lastT?Math.min((now-lastT)/1000,.05):0;lastT=now;
+    if(bgm.currentTime>=CLIP_END){bgm.currentTime=0}
+    if(gain<gainGoal)gain=Math.min(gainGoal,gain+dt*gainRate);
+    else if(gain>gainGoal)gain=Math.max(gainGoal,gain-dt*gainRate);
+    applyVol();
+    if(gainGoal===0&&gain===0){bgm.pause();stopLoop();return}
+    rafId=requestAnimationFrame(tick);
+  };
+  const startLoop=()=>{if(!rafId){lastT=0;rafId=requestAnimationFrame(tick)}};
+  const playSoft=(fadeSec=FADE_IN)=>{
     if(starting)return;
     starting=true;
-    bgm.volume=0;
+    if(bgm.currentTime>=CLIP_END)bgm.currentTime=0;
+    applyVol();
     const p=bgm.play();
-    if(p&&p.then){
-      p.then(()=>{starting=false;started=true;setUI(true);fadeTo(TARGET_VOL,FADE_MS)}).catch(()=>{starting=false;setUI(false)});
-    }else{
-      starting=false;started=true;setUI(true);fadeTo(TARGET_VOL,FADE_MS);
-    }
+    const ok=()=>{starting=false;started=true;setUI(true);gainGoal=1;gainRate=1/fadeSec;startLoop()};
+    const fail=()=>{starting=false;setUI(false)};
+    if(p&&p.then)p.then(ok).catch(fail);else ok();
   };
-  const unlock=()=>{
-    if(userMuted||started||starting)return;
-    playSoft();
-  };
-  playSoft();
+  bgm.addEventListener('timeupdate',()=>{if(bgm.currentTime>=CLIP_END)bgm.currentTime=0});
+  const unlock=()=>{if(userMuted||started||starting)return;playSoft(FADE_IN)};
+  playSoft(FADE_IN);
   for(const ev of['pointerdown','keydown','touchstart'])addEventListener(ev,e=>{
     if(e.target===btn||btn.contains(e.target))return;
     unlock();
   },{passive:true});
   btn.addEventListener('click',()=>{
-    if(!bgm.paused){
-      userMuted=true;setUI(false);
-      fadeTo(0,600,()=>bgm.pause());
+    if(!bgm.paused&&gainGoal>0){
+      userMuted=true;setUI(false);gainGoal=0;gainRate=1/STOP_FADE;startLoop();
     }else{
-      userMuted=false;
-      playSoft();
+      userMuted=false;playSoft(STOP_FADE);
     }
   });
 })();
