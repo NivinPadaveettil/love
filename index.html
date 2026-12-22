@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>A rose for you</title>
+<title>Surprise</title>
 <meta name="description" content="Regarde de plus près.">
 <meta name="theme-color" content="#08040f">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="A rose for you 🌹">
+<meta property="og:title" content="Surprise">
 <meta property="og:description" content="Regarde de plus près.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
@@ -45,7 +45,7 @@ canvas:active{cursor:grabbing}
 <audio id="bgm" src="music.mp3" loop preload="auto" playsinline></audio>
 <button id="snd" type="button" aria-label="Toggle background music" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path class="waves" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg></button>
 <div id="bar"><button id="boom" hidden>Explode the rose</button><button id="reset" hidden>Reform the rose</button></div>
-<div id="intro"><button id="enter" type="button">A rose for you</button></div>
+<div id="intro"><button id="enter" type="button">Surprise</button></div>
 <script>
 const LOVE=`Je t'aime|I love you|Te quiero|Ti amo|Eu te amo|Ich liebe dich|Ik hou van jou|Ek het jou lief|Jeg elsker dig|Jeg elsker deg|Eg elskar deg|Jag älskar dig|Ég elska þig|Eg elski teg|Minä rakastan sinua|Ma armastan sind|Es tevi mīlu|Aš tave myliu|Kocham cię|Miluji tě|Ľúbim ťa|Ljubim te|Volim te|Волим те|Те сакам|Обичам те|Я тебя люблю|Я тебе кохаю|Я цябе кахаю|Te iubesc|Szeretlek|Të dua|Σ' αγαπώ|Seni seviyorum|Səni sevirəm|Мен сені сүйемін|Мен сени сүйөм|Men seni sevaman|Men seni söýýärin|Мин сине яратам|Мин һине яратам|مەن سېنى سۆيىمەن|Би чамд хайртай|Ես սիրում եմ քեզ|მიყვარხარ|אני אוהב אותך|أحبك|دوستت دارم|زه له تا سره مینه لرم|Ez ji te hez dikim|خۆشم دەوێیت|مجھے تم سے محبت ہے|मुझे तुमसे प्यार है|আমি তোমাকে ভালোবাসি|মই তোমাক ভাল পাওঁ|હું તને પ્રેમ કરું છું|ਮੈਨੂੰ ਤੇਰੇ ਨਾਲ ਪਿਆਰ ਹੈ|माझं तुझ्यावर प्रेम आहे|म तिमीलाई माया गर्छु|ମୁଁ ତୁମକୁ ଭଲ ପାଏ|நான் உன்னை காதலிக்கிறேன்|నేను నిన్ను ప్రేమిస్తున్నాను|ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ|ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു|මම ඔයාට ආදරෙයි|ฉันรักเธอ|ຂ້ອຍຮັກເຈົ້າ|ខ្ញុំស្រលាញ់អ្នក|ချစ်တယ်|Anh yêu em|Aku cinta kamu|Saya cintakan awak|Aku tresna kowe|Abdi bogoh ka anjeun|Mahal kita|Gihigugma ko ikaw|Ay-ayaten ka|Palangga ta ka|Kaluguran daka|我爱你|我鍾意你|愛してる|사랑해|Kuv hlub koj|Nakupenda|Ngiyakuthanda|Ndiyakuthanda|Ngiyakutsandza|Kea u rata|Ke a go rata|Ndza ku rhandza|Ndinokuda|Ndimakukonda|Ndagukunda|Nkwagala|Nalingi yo|Ina sonki|Mo nífẹ̀ẹ́ rẹ|A hụrụ m gị n'anya|Me dɔ wo|Melɔ̃ wò|Dama la bëgg|N b'i fɛ|Waan ku jeclahay|Sin jaalladha|እወድሻለሁ|Tiako ianao|Mwen renmen ou|Mi aim aou|Mo kontan twa|T'estimo|Quérote|Quiérote|Maite zaitut|T'aimi|Da garout a ran|Ti tengu caru|Te voglio bene|Rwy'n dy garu di|Mo ghrá thú|Tha gaol agam ort|Ech hunn dech gär|Ik hâld fan dy|איך האָב דיך ליב|Te amo|Mi amas vin|Inħobbok|E aroha ana au ki a koe|Aloha wau iā ʻoe|Ou te alofa iā te oe|ʻOku ou ʻofa ʻiate koe|Ua here vau ia oe|Au domoni iko|Kuyayki|Rohayhu|Nimitztlazohtla|In yaakumech|Munsmawa|ᓇᒡᓕᒋᕙᒋᑦ|Ayóó ánííníshní|ᎬᎨᏳᎢ|Ḥemmleɣ-kem|Asavakkit`.split('|');
 console.assert(LOVE.length===143&&new Set(LOVE).size===143,'langues:',LOVE.length,new Set(LOVE).size);
